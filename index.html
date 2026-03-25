@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Armed Bandits 模擬儀表板</title>
+    <meta name="description" content="多臂老虎機策略比較與模擬結果展示">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-glow"></div>
+    <div class="container">
+        
+        <header>
+            <h1 class="gradient-text">Multi-Armed Bandits 🚀</h1>
+            <p class="subtitle">探索與利用策略模擬儀表板 (Explore-then-Exploit Simulation)</p>
+        </header>
+
+        <main>
+            <section class="glass-card objective">
+                <h2>🎯 任務設定與目標</h2>
+                <div class="grid-2">
+                    <div class="info-box">
+                        <h3>總預算</h3>
+                        <div class="big-number">$10,000</div>
+                    </div>
+                    <div class="info-box">
+                        <h3>老虎機期望值 (True Means)</h3>
+                        <ul class="bandit-list">
+                            <li><span class="badge blue">Arm A</span> 0.8</li>
+                            <li><span class="badge orange">Arm B</span> 0.7</li>
+                            <li><span class="badge green">Arm C</span> 0.5</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="glass-card plots">
+                <h2>📈 模擬結果分析圖表</h2>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab('tab-ab')">A/B 測試純探索軌跡</button>
+                    <button class="tab-btn" onclick="showTab('tab-explore')">Explore-then-Exploit 策略</button>
+                    <button class="tab-btn" onclick="showTab('tab-regret')">6大策略 Regret 比較</button>
+                </div>
+
+                <div class="tab-content active" id="tab-ab">
+                    <img src="ab_test_simulation_plot.png" alt="A/B Test Simulation Plot" class="plot-img">
+                    <p class="caption">呈現 Bandit A, B, C 在純探索階段的平均回報收斂軌跡。</p>
+                </div>
+                
+                <div class="tab-content" id="tab-explore">
+                    <img src="explore_exploit_simulation.png" alt="Explore-then-Exploit Simulation" class="plot-img">
+                    <p class="caption">前 $2000 用於探索，後 $8000 用於最佳選擇 (Bandit A) 的利用階段。</p>
+                </div>
+
+                <div class="tab-content" id="tab-regret">
+                    <img src="performance_plot.png" alt="6 Strategies Performance Plot" class="plot-img">
+                    <p class="caption">UCB 與 Thompson Sampling 在減少 Regret 的表現最為優異。</p>
+                </div>
+            </section>
+
+            <section class="glass-card summary">
+                <h2>📊 班級策略比較表</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>策略方法</th>
+                                <th>探索風格</th>
+                                <th>遺憾值 (Regret)</th>
+                                <th>備註說明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>A/B 測試</td>
+                                <td>靜態</td>
+                                <td class="highlight-bad">~102</td>
+                                <td>簡單，但在探索期浪費過多預算</td>
+                            </tr>
+                            <tr>
+                                <td>樂觀初始值</td>
+                                <td>隱式</td>
+                                <td>~94</td>
+                                <td>初期探索，高度依賴 Q 值設定</td>
+                            </tr>
+                            <tr>
+                                <td>ε-Greedy</td>
+                                <td>隨機</td>
+                                <td class="highlight-bad">~142</td>
+                                <td>固定機率永遠探索，長期浪費</td>
+                            </tr>
+                            <tr>
+                                <td>Softmax</td>
+                                <td>機率性</td>
+                                <td class="highlight-worst">~331</td>
+                                <td>取決於溫度係數 τ</td>
+                            </tr>
+                            <tr>
+                                <td>UCB</td>
+                                <td>信心區間</td>
+                                <td class="highlight-good">~27</td>
+                                <td>面對未知保持樂觀，收斂快</td>
+                            </tr>
+                            <tr>
+                                <td>Thompson</td>
+                                <td>貝氏方法</td>
+                                <td class="highlight-best">~23</td>
+                                <td>自然平衡探索與利用，實務最佳</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Generated for DRL_DIC3 Assignment Review ✨</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
